@@ -1067,6 +1067,9 @@ def validate_feature_numpy_array(
 
         if actual_shape != expected_shape:
             error_message += f"The feature '{name}' of shape '{actual_shape}' does not have the expected shape '{expected_shape}'.\n"
+    elif expected_shape == (1,) and np.isscalar(value):
+        # shape=(1,) maps to datasets.Value (scalar) in HF; accept Python/numpy scalars directly
+        pass
     else:
         error_message += f"The feature '{name}' is not a 'np.ndarray'. Expected type is '{expected_dtype}', but type '{type(value)}' provided instead.\n"
 
